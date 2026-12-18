@@ -1,0 +1,10 @@
+digraph cas_utilisation {
+  rankdir=LR
+  node [shape=ellipse, fontname="Helvetica"]
+  edge [arrowhead=none]
+
+  Conseiller [shape=box]
+  Conseiller -> "Gérer un client"
+  Conseiller -> "Effectuer un virement"
+  Conseiller -> "Gérer le patrimoine"
+}

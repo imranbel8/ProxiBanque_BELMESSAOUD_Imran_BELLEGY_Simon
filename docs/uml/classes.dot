@@ -1,0 +1,9 @@
+digraph classes {
+  node [shape=box, fontname="Helvetica"]
+  edge [fontname="Helvetica", fontsize=11, arrowhead=none]
+
+  Client -> Compte
+  Client -> Placement
+  Compte -> CompteCourant [dir=back, arrowtail=empty]
+  Compte -> CompteEpargne [dir=back, arrowtail=empty]
+}
