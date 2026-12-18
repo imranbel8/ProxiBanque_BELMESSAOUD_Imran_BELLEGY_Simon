@@ -6,11 +6,11 @@ import java.util.UUID;
 
 public interface GererClient {
 
-    void creer(Client client);
+    void creer(Client client) throws Exception;
 
-    Client consulter(UUID id);
+    Client consulter(UUID id) throws Exception;
 
-    void modifier(Client client);
+    void modifier(Client client) throws Exception;
 
-    void supprimer(UUID id);
+    void supprimer(UUID id) throws Exception;
 }

@@ -24,6 +24,8 @@ public class PatrimoineService implements GererPatrimoine {
 
     @Override
     public void placer(UUID client, PlaceBoursiere place, Double amount) throws Exception {
+        if (place == null || amount == null)
+            throw new Exception("Placement refusé: la place et le montant sont obligatoires.");
         if (amount <= 0)
             throw new Exception("Placement refusé: le montant est inférieur ou égal à 0.");
         List<Compte> compteClient = comptes.trouverParTitulaire(client);
