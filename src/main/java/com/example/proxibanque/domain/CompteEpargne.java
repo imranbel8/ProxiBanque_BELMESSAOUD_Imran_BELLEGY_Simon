@@ -3,8 +3,8 @@ package com.example.proxibanque.domain;
 import java.time.LocalDate;
 import java.util.UUID;
 
-public record CompteEpargne(String numero, UUID titulaire, Double solde, LocalDate dateOuverture,
-                            Double tauxRemuneration) implements Compte {
+public record CompteEpargne(String numero, UUID titulaire, Double solde, LocalDate dateOuverture)
+        implements Compte {
 
     public static final Double TAUX_PAR_DEFAUT = 0.03;
 
@@ -13,7 +13,7 @@ public record CompteEpargne(String numero, UUID titulaire, Double solde, LocalDa
         if (montant == null || !Double.isFinite(montant) || montant <= 0) {
             throw new Exception("Le montant doit être positif.");
         }
-        return new CompteEpargne(numero, titulaire, solde + montant, dateOuverture, tauxRemuneration);
+        return new CompteEpargne(numero, titulaire, solde + montant, dateOuverture);
     }
 
     @Override
@@ -25,6 +25,6 @@ public record CompteEpargne(String numero, UUID titulaire, Double solde, LocalDa
         if (nouveauSolde < 0) {
             throw new Exception("Solde insuffisant.");
         }
-        return new CompteEpargne(numero, titulaire, nouveauSolde, dateOuverture, tauxRemuneration);
+        return new CompteEpargne(numero, titulaire, nouveauSolde, dateOuverture);
     }
 }
