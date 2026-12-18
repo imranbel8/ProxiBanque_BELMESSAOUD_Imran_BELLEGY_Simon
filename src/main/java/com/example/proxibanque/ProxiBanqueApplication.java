@@ -5,8 +5,8 @@ import com.example.proxibanque.adapter.out.memoire.CompteRepositoryMemoire;
 import com.example.proxibanque.adapter.out.memoire.PlacementRepositoryMemoire;
 import com.example.proxibanque.application.port.in.EffectuerVirement;
 import com.example.proxibanque.application.port.in.GererClient;
+import com.example.proxibanque.application.port.in.GererCompte;
 import com.example.proxibanque.application.port.in.GererPatrimoine;
-import com.example.proxibanque.application.port.in.OuvrirCompte;
 import com.example.proxibanque.application.port.out.ClientRepository;
 import com.example.proxibanque.application.port.out.CompteRepository;
 import com.example.proxibanque.application.port.out.PlacementRepository;
@@ -46,7 +46,7 @@ public class ProxiBanqueApplication {
     }
 
     @Bean
-    OuvrirCompte ouvrirCompte(ClientRepository clients, CompteRepository comptes) {
+    GererCompte gererCompte(ClientRepository clients, CompteRepository comptes) {
         return new CompteService(clients, comptes);
     }
 
