@@ -11,5 +11,5 @@ public interface GererPatrimoine {
 
     List<Placement> consulter(UUID client);
 
-    void placer(UUID client, PlaceBoursiere place, BigDecimal montant);
+    void placer(UUID client, PlaceBoursiere place, Double montant) throws Exception;
 }
